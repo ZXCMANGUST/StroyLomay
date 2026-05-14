@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>СтройЛомай — Надёжный застройщик Тулы</title>
+    <!-- Совместимость: UTF-8, поддержка всех браузеров и устройств -->
+    <style>
+        /* Сброс стилей и переменные */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #c0392b;       /* красный кирпичный — цвет стройки */
+            --primary-dark: #962d22;
+            --secondary: #2c3e50;      /* тёмно-синий для контраста */
+            --accent: #f39c12;         /* оранжевый для акций */
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #212529;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .logo span:first-child { color: var(--secondary); }
+        .logo span:last-child { color: var(--primary); }
+
+        /* Навигация — сквозная */
+        .nav {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: color 0.2s;
+            font-size: 16px;
+        }
+        .nav a:hover { color: var(--primary); }
+
+        .header-phone {
+            background: var(--secondary);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .header-phone:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Мобильное меню (простой адаптив) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Hero секция */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a252f 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 25px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px rgba(192, 57, 43, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: 15px;
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline:hover { background: white; color: var(--secondary); }
+
+        /* Преимущества на главной */
+        .advantages {
+            display: flex;
+            justify-content: center;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1200px;
+            gap: 30px;
+            margin: 0 auto;
+        }
+        .adv-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .advantages {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            font-size: 32px;
+            margin: 50px 0 30px;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Карточки объектов (каталог) */
+        .objects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .object-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--shadow-hover);
+            border: 1px solid var(--border);
+        }
+        .object-card:hover { box-shadow: var(--shadow-hover); }
+
+        .object-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            background-color: #b0bec5;
+            background-repeat: no-repeat;
+        }
+
+        .object-info { padding: 20px; }
+        .object-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status-building { background: #fff3e0; color: #ef6c00; }
+        .object-price { font-size: 24px; font-weight: 700; color: var(--primary); margin: 15px 0 10px; }
+
+        /* Фильтр квартир (интерактивный) */
+        .filter-bar {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 150px;
+        }
+        .filter-group label { font-weight: 600; margin-bottom: 6px; color: var(--gray); font-size: 14px; }
+        .filter-group select, .filter-group input {
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            font-size: 15px;
+            background: white;
+        }
+        .flat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .flat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary);
+        }
+        .flat-rooms { font-size: 22px; font-weight: 700; }
+        .flat-detail { display: flex; justify-content: space-between; margin: 12px 0; }
+
+        /* Формы обратной связи */
+        .contact-form {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            font-size: 16px;
+        }
+        .error-message { color: var(--primary); font-size: 14px; margin-top: 6px; display: none; }
+
+        /* Подвал */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 80px;
+            border-radius: 30px 30px 0 0;
+        }
+        .footer a { color: #ccc; text-decoration: none; }
+
+        /* Адаптивность (критически важно) */
+        @media (max-width: 768px) {
+            .header-inner { flex-direction: column; align-items: stretch; gap: 15px; }
+            .nav { justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 32px; }
+            .advantages { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: 10px; }
+            .filter-bar { flex-direction: column; }
+            .filter-group { width: 100%; }
+        }
+
+        /* Вкладки на странице объекта */
+        .tabs { display: flex; gap: 5px; margin: 30px 0 20px; border-bottom: 2px solid var(--border); }
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .tab-btn.active { opacity: 1; color: var(--primary); border-bottom: 3px solid var(--primary); }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* Карта */
+        .map-container { border-radius: 24px; overflow: hidden; height: 300px; background: #ddd; }
+
+        /* Блок контактов с адресом в Туле */
+        .contact-address {
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            display: inline-block;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">
+            <span>СТРОЙ</span><span>ЛОМАЙ</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle">☰ Меню</button>
+        <nav class="nav" id="mainNav">
+            <a href="#home">Главная</a>
+            <a href="#objects">Объекты</a>
+            <a href="#services">Услуги</a>
+            <a href="#about">О компании</a>
+            <a href="#news">Новости/Акции</a>
+            <a href="#contacts">Контакты</a>
+            <a href="tel:+74872777777" class="header-phone">+7 (4872) 777-777</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Главная секция (hero) -->
+    <section id="home">
+        <div class="hero">
+            <div class="container">
+                <h1>Строим будущее в Туле —<br>ломаем стереотипы</h1>
+                <p>Современные жилые комплексы в Центральном и Пролетарском районах. Сдача в срок. Ипотека от 0.1%.</p>
+                <a href="#objects" class="btn">Выбрать квартиру</a>
+                <a href="#callback" class="btn btn-outline">Заказать звонок</a>
+            </div>
+        </div>
+        <div class="container advantages">
+            <div class="adv-card"><div class="adv-icon"></div><h3>15 лет опыта</h3><p>Более 30 сданных домов в Туле</p></div>
+            <div class="adv-card"><div class="adv-icon"></div><h3>Прозрачность</h3><p>Фотоотчёты каждую неделю</></div>
+            <div class="adv-card"><div class="adv-icon"></div><h3>Комфорт-класс</h3><p>Квартиры с дизайнерской отделкой</p></div>
+        </div>
+    </section>
+
+    <!-- Каталог объектов (раздел Объекты) -->
+    <section id="objects" class="container">
+        <h2 class="section-title"> Наши жилые комплексы в Туле</h2>
+        <div class="objects-grid">
+            <!-- ================= КАРТОЧКА ЖК «Ломай Парк» ================= -->
+            <div class="object-card" id="jk-lomay">
+                <div class="object-img" style="background-image: url('assets/lesnoy.jpg');"></div>
+                <div class="object-info">
+                    <span class="object-status status-building"> Строится · сдача IV кв. 2026</span>
+                    <h3>ЖК «Ломай Парк»</h3>
+                    <p>📍 Тула, Пролетарский р-н, ул. Металлургов</p>
+                    <p>Класс: Комфорт+ | Монолит-кирпич</p>
+                    <div class="object-price">от 112 000 ₽/м²</div>
+                    <a href="#" class="btn" style="padding: 10px 20px; margin-top: 5px;" onclick="showFlatFilter('lomay'); return false;">Выбрать квартиру →</a>
+                </div>
+            </div>
+            <!-- ================= КАРТОЧКА ЖК «СтройГрад» ================= -->
+            <div class="object-card">
+                <div class="object-img" style="background-image: url('assets/zeleny.jpg');"></div>
+                <div class="object-info">
+                    <span class="object-status"> Сдан · есть готовые квартиры</span>
+                    <h3>ЖК «СтройГрад»</h3>
+                    <p> Тула, Центральный р-н, ул. Советская</p>
+                    <p>Класс: Бизнес | Монолит</p>
+                    <div class="object-price">от 138 000 ₽/м²</div>
+                    <a href="#" class="btn" style="padding: 10px 20px;" onclick="showFlatFilter('stroygrad'); return false;">Выбрать квартиру →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Интерактивный блок: фильтр квартир и планировки (по ТЗ) -->
+        <div id="flatFilterSection" style="margin-top: 40px;">
+            <h3 class="section-title" id="selectedJkTitle"> Квартиры в ЖК «Ломай Парк»</h3>
+            <!-- Фильтр -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label> Количество комнат</label>
+                    <select id="roomFilter">
+                        <option value="all">Все</option>
+                        <option value="1">1-комнатные</option>
+                        <option value="2">2-комнатные</option>
+                        <option value="3">3-комнатные</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label> Площадь, м²</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="number" id="areaMin" placeholder="от" style="width:100px;">
+                        <span style="align-self:center;">—</span>
+                        <input type="number" id="areaMax" placeholder="до" style="width:100px;">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label> Этаж</label>
+                    <div style="display:flex; gap:5px;">
+                        <input type="number" id="floorMin" placeholder="от" style="width:100px;">
+                        <span style="align-self:center;">—</span>
+                        <input type="number" id="floorMax" placeholder="до" style="width:100px;">
+                    </div>
+                </div>
+                <button class="btn" id="applyFilter" style="margin:0; padding:12px 28px;">Показать</button>
+                <button class="btn-outline" id="resetFilter" style="background:#eee; color:#333; border:none; margin-left:10px;">Сброс</button>
+            </div>
+            <!-- Список квартир (JS наполнение) -->
+            <div id="flatsContainer" class="flat-grid"></div>
+
+            <!-- Форма заявки прямо на странице (не покидая) -->
+            <div style="margin-top: 50px; background: #fff; border-radius: 30px; padding: 30px; box-shadow: var(--shadow);">
+                <h3> Запись на просмотр / консультация</h3>
+                <div class="contact-form" style="max-width:100%; box-shadow:none; padding:0;">
+                    <form id="callbackForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <input type="text" id="userName" placeholder="Ваше имя *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="userPhone" placeholder="Телефон *" required pattern="^[\+]?[0-9\s\-\(\)]{7,}$">
+                            <div class="error-message" id="phoneError">Введите корректный номер</div>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+                        <p style="margin-top:15px; font-size:14px; color:var(--gray);">Менеджер перезвонит в течение 15 минут</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="container">
+        <h2 class="section-title"> Строительные услуги в Туле</h2>
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px; background:white; padding:25px; border-radius:20px; box-shadow: var(--shadow);"> Генподряд</div>
+            <div style="flex:1; min-width:200px; background:white; padding:25px; border-radius:20px; box-shadow: var(--shadow);"> Проектирование</div>
+            <div style="flex:1; min-width:200px; background:white; padding:25px; border-radius:20px; box-shadow: var(--shadow);"> Ремонт под ключ</div>
+        </div>
+    </section>
+
+    <!-- О компании + отзывы -->
+    <section id="about" class="container">
+        <h2 class="section-title"> О компании «СтройЛомай»</h2>
+        <div style="background:white; padding:40px; border-radius:30px; box-shadow: var(--shadow);">
+            <p>«СтройЛомай» — тульский застройщик полного цикла. На рынке с 2010 года. Реализовано более 300 000 м² жилья в Туле и области. Прозрачность и надёжность подтверждены сотнями отзывов.</p>
+            <div style="margin-top:30px; display:flex; gap:20px; flex-wrap:wrap;">
+                <div style="border-left:4px solid var(--primary); padding-left:20px;"> 4.9 на Яндекс.Картах Тулы</div>
+                <div style="border-left:4px solid var(--primary); padding-left:20px;"> Разрешительная документация в открытом доступе</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новости и акции -->
+    <section id="news" class="container">
+        <h2 class="section-title">Новости и акции</h2>
+        <div style="display:grid; gap:20px;">
+            <div style="background:white; padding:25px; border-radius:20px; box-shadow: var(--shadow);"><span style="background:var(--accent); padding:4px 12px; border-radius:40px; color:white; margin-right:15px;">Акция</span> Скидка 5% при 100% оплате в ЖК «Ломай Парк»</div>
+            <div style="background:white; padding:25px; border-radius:20px; box-shadow: var(--shadow);"><span style="background:var(--secondary); padding:4px 12px; border-radius:40px; color:white; margin-right:15px;">Новость</span> Ход строительства ЖК «Ломай Парк»: завершён монолит 12 этажа</div>
+        </div>
+    </section>
+
+    <!-- Контакты и карта -->
+    <section id="contacts" class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="map-container">
+            <!-- КАРТА: координаты центра города -->
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.618423%2C54.196678&z=13&pt=37.618423,54.196678,pm2rdl" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen></iframe>
+        </div>
+        <div class="contact-address">
+            <p style="font-size:18px; font-weight:600;"> Центральный офис в Туле</p>
+            <p style="margin-top:10px;">📍 300041, г. Тула, проспект Ленина, д. 57, офис 402</p>
+            <p> +7 (4872) 777-777 | info@stroylomay.ru</p>
+            <p> Пн-Пт: 9:00 – 20:00, Сб-Вс: 10:00 – 18:00</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+        <div>© 2026 СтройЛомай, Тула</div>
+        <div><a href="#">Политика конфиденциальности</a></div>
+    </div>
+</footer>
+
+<script>
+    (function(){
+        "use strict";
+
+        // Данные квартир (демо-набор) с ценами для Тулы
+        const flatsData = [
+            { jk: 'lomay', rooms: 1, area: 38, floor: 5, price: 4256000, plan: '1-комн. 38м²' },
+            { jk: 'lomay', rooms: 2, area: 64, floor: 8, price: 7168000, plan: '2-комн. евро' },
+            { jk: 'lomay', rooms: 3, area: 82, floor: 12, price: 9184000, plan: '3-комн. с гардеробной' },
+            { jk: 'lomay', rooms: 1, area: 42, floor: 3, price: 4704000, plan: 'студия 42м²' },
+            { jk: 'stroygrad', rooms: 2, area: 72, floor: 10, price: 9936000, plan: 'бизнес 2-к' },
+            { jk: 'stroygrad', rooms: 3, area: 95, floor: 7, price: 13110000, plan: 'панорамная 3-к' },
+            { jk: 'stroygrad', rooms: 1, area: 45, floor: 4, price: 6210000, plan: 'с отделкой' },
+        ];
+
+        let currentJk = 'lomay';
+
+        function renderFlats(filter = {}) {
+            const container = document.getElementById('flatsContainer');
+            const filtered = flatsData.filter(f => {
+                if (f.jk !== currentJk) return false;
+                if (filter.rooms && filter.rooms !== 'all' && f.rooms != filter.rooms) return false;
+                if (filter.areaMin && f.area < filter.areaMin) return false;
+                if (filter.areaMax && f.area > filter.areaMax) return false;
+                if (filter.floorMin && f.floor < filter.floorMin) return false;
+                if (filter.floorMax && f.floor > filter.floorMax) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px;">Квартир по заданным параметрам не найдено.</p>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(flat => `
+                <div class="flat-card">
+                    <div class="flat-rooms">${flat.rooms}-комнатная</div>
+                    <div class="flat-detail"><span> ${flat.area} м²</span><span> ${flat.floor} этаж</span></div>
+                    <div><strong>Планировка:</strong> ${flat.plan}</div>
+                    <div class="object-price" style="font-size:22px; margin-top:15px;">${flat.price.toLocaleString()} ₽</div>
+                    <button class="btn" style="padding:8px 16px; margin-top:10px;" onclick="alert('Заявка на квартиру ${flat.rooms}-к, ${flat.area}м². Менеджер свяжется.')">Записаться на просмотр</button>
+                </div>
+            `).join('');
+        }
+
+        window.showFlatFilter = function(jkId) {
+            currentJk = jkId;
+            document.getElementById('selectedJkTitle').innerText = jkId === 'lomay' ? ' Квартиры в ЖК «Ломай Парк»' : ' Квартиры в ЖК «СтройГрад»';
+            // Сброс полей фильтра
+            document.getElementById('roomFilter').value = 'all';
+            ['areaMin','areaMax','floorMin','floorMax'].forEach(id => document.getElementById(id).value = '');
+            renderFlats();
+            document.getElementById('flatFilterSection').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        document.getElementById('applyFilter').addEventListener('click', function(){
+            const rooms = document.getElementById('roomFilter').value;
+            const areaMin = parseFloat(document.getElementById('areaMin').value) || null;
+            const areaMax = parseFloat(document.getElementById('areaMax').value) || null;
+            const floorMin = parseInt(document.getElementById('floorMin').value) || null;
+            const floorMax = parseInt(document.getElementById('floorMax').value) || null;
+            renderFlats({ rooms, areaMin, areaMax, floorMin, floorMax });
+        });
+
+        document.getElementById('resetFilter').addEventListener('click', function(){
+            document.getElementById('roomFilter').value = 'all';
+            document.getElementById('areaMin').value = '';
+            document.getElementById('areaMax').value = '';
+            document.getElementById('floorMin').value = '';
+            document.getElementById('floorMax').value = '';
+            renderFlats();
+        });
+
+        // Валидация формы (на стороне клиента)
+        window.submitForm = function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('userPhone');
+            const name = document.getElementById('userName');
+            const errorDiv = document.getElementById('phoneError');
+            const phonePattern = /^[\+]?[0-9\s\-\(\)]{7,}$/;
+            if (!phonePattern.test(phone.value)) {
+                errorDiv.style.display = 'block';
+                return false;
+            }
+            errorDiv.style.display = 'none';
+            alert(`Спасибо, ${name.value}! Ваша заявка принята. Мы скоро свяжемся.`);
+            document.getElementById('callbackForm').reset();
+            return false;
+        };
+
+        // Адаптивное меню
+        const toggleBtn = document.getElementById('menuToggle');
+        const nav = document.getElementById('mainNav');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', ()=> {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            function handleResize() {
+                if (window.innerWidth > 768) nav.style.display = 'flex';
+                else nav.style.display = 'none';
+            }
+            window.addEventListener('resize', handleResize);
+            handleResize();
+        }
+
+        // Инициализация квартир по умолчанию
+        renderFlats();
+    })();
+</script>
+<!-- Дополнительные стили для кнопок и безопасности -->
+<style>
+    input:invalid { border-color: var(--primary); }
+    .btn, .nav a { user-select: none; }
+    img, iframe { max-width: 100%; }
+    @media (max-width: 768px) {
+        .menu-toggle { display: block; }
+        .nav { display: none; flex-direction: column; width: 100%; background: white; padding: 20px; border-radius: 20px; }
+    }
+    /* Класс для легкой замены фото */
+    .object-img { transition: opacity 0.3s; }
+</style>
+</body>
+</html>
